@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varun Tej Reddy — Full Stack Developer, Hyderabad</title>
+<meta name="description" content="Varun Tej Reddy, full-stack developer in Hyderabad. Live client websites, FlyMeds, Drive Shine.">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo400.ttf);font-weight:400}
+@font-face{font-family:Archivo;src:url(fonts/archivo500.ttf);font-weight:500}
+@font-face{font-family:Archivo;src:url(fonts/archivo600.ttf);font-weight:600}
+:root{--pad:clamp(16px,2.2vw,36px);--fs:clamp(13px,1.05vw,17px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;scroll-behavior:auto}
+body{background:#000;color:#fff;font-family:Archivo,system-ui,sans-serif;font-size:var(--fs);line-height:1.15;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#fff;color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* loader */
+#loader{position:fixed;inset:0;background:#000;z-index:200;display:grid;place-items:center;transition:opacity .6s ease}
+#loader.done{opacity:0;pointer-events:none}
+#loader b{font-weight:500;font-size:clamp(40px,6vw,84px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#loader small{position:absolute;bottom:24px;left:var(--pad);text-transform:uppercase;letter-spacing:.14em;font-size:11px;opacity:.6}
+/* header info columns (Gil Huybrecht pattern: everything in header) */
+header{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto auto;gap:24px;padding:20px var(--pad) 18px;align-items:start;position:relative;z-index:5}
+header .col{display:flex;flex-direction:column;gap:2px}
+header .dim{opacity:.45}
+header a,header button{text-align:left;min-height:24px}
+header a:hover,header button:hover{opacity:.55}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* giant kinetic name */
+.hero{padding:2vh var(--pad) 0;position:relative}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;opacity:.6;display:flex;justify-content:space-between;margin-bottom:1.5vh}
+h1{font-weight:600;letter-spacing:-.045em;line-height:.84;text-transform:uppercase;font-size:clamp(64px,14.5vw,228px);white-space:nowrap}
+h1 .line{display:block;overflow:hidden}
+h1 .ch{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+body.ready h1 .ch{transform:none}
+h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+h1 sup{font-size:.14em;letter-spacing:0;vertical-align:super;-webkit-text-stroke:0;color:#fff}
+.role{display:flex;justify-content:space-between;gap:20px;padding:22px 0 26px;border-bottom:1px solid #262626;flex-wrap:wrap}
+.role p{max-width:44ch;line-height:1.45;font-size:clamp(15px,1.3vw,19px)}
+.role .meta{text-align:right;text-transform:uppercase;letter-spacing:.12em;font-size:11px;opacity:.6;line-height:1.9}
+/* work wall */
+.wall{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.2vw,18px);padding:26px var(--pad) 10px}
+.cell{position:relative;cursor:pointer;opacity:0;transform:translateY(60px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,1,.3,1),filter .3s ease}
+body.ready .cell{opacity:1;transform:none}
+.cell img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;background:#111}
+.cell .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px);font-size:12px;text-shadow:0 1px 12px rgba(0,0,0,.8);display:flex;gap:14px}
+.cell .num{position:absolute;right:12px;top:10px;font-size:12px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.cell .arrow{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:16px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.cell:hover .arrow{transform:rotate(45deg) scale(1.12)}
+.wall.dim .cell:not(.hot){filter:brightness(.18)}
+.s7{grid-column:span 7;aspect-ratio:16/10}.s5{grid-column:span 5;aspect-ratio:16/11}
+.s4{grid-column:span 4;aspect-ratio:16/11.5}.s8{grid-column:span 12;aspect-ratio:21/9}
+.s3{grid-column:span 3;aspect-ratio:3/3.6}.s6{grid-column:span 6;aspect-ratio:16/10}
+.mt{margin-top:clamp(20px,4vw,64px)}
+/* index */
+.index{padding:9vh var(--pad) 4vh}
+.index h2{font-size:11px;text-transform:uppercase;letter-spacing:.16em;opacity:.6;font-weight:500;margin-bottom:18px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:52px 1fr auto auto;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid #262626;cursor:pointer;transition:padding .35s cubic-bezier(.16,1,.3,1),opacity .3s}
+.row:last-child{border-bottom:1px solid #262626}
+.row .t{font-size:clamp(26px,4.2vw,58px);font-weight:600;letter-spacing:-.03em;text-transform:uppercase;line-height:1;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.row:hover{padding-left:14px}.row:hover .t{transform:translateX(6px)}
+.row .c,.row .y{opacity:.5;text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.index.dim .row:not(.hot){opacity:.22}
+/* footer */
+footer{padding:10vh var(--pad) 26px}
+footer .big{font-size:clamp(44px,9vw,140px);font-weight:600;letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
+footer .big a{border-bottom:.06em solid #fff}
+footer .big a:hover{opacity:.55}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:7vh;padding-top:16px;border-top:1px solid #262626;font-size:12px;opacity:.75}
+/* project sheet */
+#sheet{position:fixed;inset:0;z-index:150;background:#000;display:none}
+#sheet.open{display:block}
+.sheet-in{position:absolute;inset:clamp(8px,1.5vw,22px);background:#fff;color:#000;display:grid;grid-template-columns:340px 1fr;overflow:hidden;animation:sheet .55s cubic-bezier(.16,1,.3,1)}
+@keyframes sheet{from{transform:scale(.92) translateY(30px);opacity:.4}}
+.sheet-l{padding:28px;display:flex;flex-direction:column;gap:14px}
+.sheet-l h3{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.03em;line-height:.95;text-transform:uppercase;font-weight:600}
+.sheet-l p{line-height:1.5;max-width:32ch}
+.sheet-l .kv{margin-top:auto;display:grid;gap:8px;font-size:13px}
+.sheet-l .kv div{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:8px}
+.sheet-l .kv span{opacity:.5;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.sheet-r{overflow-y:auto;padding:22px 22px 22px 0;display:grid;gap:16px;align-content:start}
+.sheet-r img{width:100%;display:block}
+#close{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;background:#000;color:#fff;font-size:20px;z-index:2}
+#cursor{position:fixed;z-index:120;pointer-events:none;background:#fff;color:#000;font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px;transform:translate(14px,14px);opacity:0;transition:opacity .2s}
+@media(max-width:760px){
+ header{grid-template-columns:1fr auto auto;gap:14px}
+ header .hide{display:none}
+ h1{font-size:17.5vw}
+ .wall{grid-template-columns:repeat(2,1fr)}
+ .s7,.s5,.s4,.s8,.s3,.s6{grid-column:span 1;aspect-ratio:4/3.4}
+ .cell.wide{grid-column:span 2;aspect-ratio:16/10}
+ .mt{margin-top:0}
+ .row{grid-template-columns:34px 1fr auto}.row .c{display:none}
+ .sheet-in{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .sheet-r{padding:0 16px 16px}
+ #cursor{display:none}
+ .cell .tag span{display:none}
+ .cell .tag{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ h1 .ch,.cell{transform:none!important;opacity:1!important}
+ #loader{display:none}
+}
+</style></head>
+<body>
+<div id="loader"><b id="pct">0%</b><small>Varun Tej Reddy — Portfolio</small></div>
+<div id="cursor">View</div>
+
+<header>
+ <div class="col"><b>Varun Tej Reddy</b><span class="dim">Full-stack developer</span></div>
+ <div class="col hide"><span><span class="dot"></span>Available 2027</span><span class="dim">Internship / early-career</span></div>
+ <div class="col hide"><span>Hyderabad, India</span><span class="dim" id="clock">--:-- IST</span></div>
+ <div class="col hide"><span>React · TypeScript</span><span class="dim">Node · PostgreSQL</span></div>
+ <div class="col"><a href="#work">Work</a><a href="#index">Index</a></div>
+ <div class="col"><button id="copyEmail">Email me</button><a href="https://github.com/varuntejreddy03" target="_blank" rel="noopener">GitHub ↗</a></div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow"><span>Portfolio — 2026</span><span>Live work only</span></div>
+ <h1 id="name"><span class="line" data-text="Varun Tej"></span><span class="line outline" data-text="Reddy"></span></h1>
+ <div class="role">
+  <p>I build websites businesses run on — live client sites with ordering, payments and domains, shipped end to end at StaffArc.</p>
+  <div class="meta">Scroll — selected work<br>Click a frame to open</div>
+ </div>
+</section>
+
+<main class="wall" id="work" aria-label="Selected work"></main>
+
+<section class="index" id="index">
+ <h2><span>Full index</span><span>2025 — 2026</span></h2>
+ <div id="rows"></div>
+</section>
+
+<footer>
+ <div class="big">Let’s build<br><a href="mailto:varuntejreddy03@gmail.com">your site ↗</a></div>
+ <div class="foot"><span>© 2026 Varun Tej Reddy</span><span>Hyderabad, India</span><a href="https://varuntej.in">varuntej.in</a><span>React · TypeScript · Node · PostgreSQL</span></div>
+</footer>
+
+<div id="sheet" role="dialog" aria-modal="true"><div class="sheet-in">
+ <button id="close" aria-label="Close">×</button>
+ <div class="sheet-l"><span id="sNum"></span><h3 id="sTitle"></h3><p id="sDesc"></p>
+  <a id="sLink" href="#" target="_blank" rel="noopener" style="text-decoration:underline">See live site ↗</a>
+  <div class="kv"><div><span>Role</span><b id="sRole"></b></div><div><span>Stack</span><b id="sStack"></b></div><div><span>Year</span><b id="sYear"></b></div></div>
+ </div>
+ <div class="sheet-r" id="sImgs"></div>
+</div></div>
+
+<script>
+const P=[
+ {t:"FlyMeds",c:"Pharmacy platform",y:"2026",img:"img/flymeds-desktop.jpg",imgs:["img/flymeds-desktop.jpg","img/flymeds-mobile.jpg","img/flymeds-detail.jpg"],cls:"s7 wide",d:"Next.js pharmacy platform — catalogue, search and full-stack ordering features for a real store.",r:"Design + build",s:"Next.js · Node · PostgreSQL",u:"https://flymeds.in"},
+ {t:"Nova Sitara",c:"Client website",y:"2026",img:"img/novasitara-desktop.jpg",imgs:["img/novasitara-desktop.jpg","img/novasitara-detail.jpg"],cls:"s5 mt",d:"Live client website, designed, built and deployed with a custom domain.",r:"Design + build + deploy",s:"React · TypeScript · Tailwind",u:"https://varuntej.in"},
+ {t:"Drive Shine",c:"Offline-first app",y:"2026",img:"img/driveshine-desktop.jpg",imgs:["img/driveshine-desktop.jpg","img/driveshine-detail.jpg"],cls:"s5",d:"Offline-first web app — data stored locally with IndexedDB, syncs when back online.",r:"Build",s:"React · TypeScript · IndexedDB",u:"https://github.com/varuntejreddy03"},
+ {t:"FlyMeds Mobile",c:"Mobile experience",y:"2026",img:"img/flymeds-mobile.jpg",imgs:["img/flymeds-mobile.jpg","img/flymeds-desktop.jpg"],cls:"s3 mt",d:"Phone-first ordering flow — most customers arrive on mobile, so mobile is the product.",r:"Design + build",s:"Next.js · TypeScript",u:"https://flymeds.in"},
+ {t:"Client Sites",c:"StaffArc / WebMark",y:"2026",img:"img/novasitara-crop.jpg",imgs:["img/novasitara-desktop.jpg"],cls:"s4",d:"Multi-page business websites with WhatsApp ordering, UPI checkout and custom domains — preview, feedback, launch.",r:"Full-stack, major frontend",s:"Vite · React · TypeScript",u:"https://varuntej.in"},
+ {t:"Live Work",c:"Deployed + maintained",y:"2026",img:"img/driveshine-crop.jpg",imgs:["img/driveshine-desktop.jpg"],cls:"s8 wide",d:"Real businesses, real domains. Every frame on this page is a screenshot of shipped work.",r:"Build + deploy",s:"Vercel · Cloudflare",u:"https://varuntej.in"},
+];
+const wall=document.getElementById('work'),rows=document.getElementById('rows');
+P.forEach((p,i)=>{
+ const n=String(i+1).padStart(2,'0');
+ const c=document.createElement('article');c.className='cell '+p.cls;c.tabIndex=0;c.style.transitionDelay=(i*0.075)+'s';
+ c.innerHTML=`<img src="${p.img}" alt="${p.t} — ${p.c}" loading="${i<2?'eager':'lazy'}"><span class="num">${n}</span><span class="tag"><b>${p.t}</b><span>${p.c}</span></span><span class="arrow">↗</span>`;
+ c.onclick=()=>openSheet(i);c.onkeydown=e=>{if(e.key==='Enter')openSheet(i)};
+ c.onmouseenter=()=>{wall.classList.add('dim');c.classList.add('hot');cursor.style.opacity=1};
+ c.onmouseleave=()=>{wall.classList.remove('dim');c.classList.remove('hot');cursor.style.opacity=0};
+ wall.appendChild(c);
+ const r=document.createElement('div');r.className='row';r.tabIndex=0;
+ r.innerHTML=`<span>${n}</span><span class="t">${p.t}</span><span class="c">${p.c}</span><span class="y">${p.y} ↗</span>`;
+ r.onclick=()=>openSheet(i);r.onkeydown=e=>{if(e.key==='Enter')openSheet(i)};
+ r.onmouseenter=()=>{document.getElementById('index').classList.add('dim');r.classList.add('hot')};
+ r.onmouseleave=()=>{document.getElementById('index').classList.remove('dim');r.classList.remove('hot')};
+ rows.appendChild(r);
+});
+/* kinetic name */
+document.querySelectorAll('#name .line').forEach((line,li)=>{
+ [...line.dataset.text].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=ch===' '?' ':ch;s.style.transitionDelay=(li*0.12+i*0.035)+'s';line.appendChild(s)});
+});
+/* loader count then reveal */
+let pct=0;const pctEl=document.getElementById('pct');
+const iv=setInterval(()=>{pct=Math.min(100,pct+Math.ceil(Math.random()*14));pctEl.textContent=pct+'%';
+ if(pct>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready')},180)}},70);
+setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready')},2600);
+/* cursor label + name drift on scroll */
+const cursor=document.getElementById('cursor');
+addEventListener('pointermove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+const nameEl=document.getElementById('name');let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+ const y=scrollY;nameEl.style.transform=`translateX(${Math.min(y*0.12,90)}px)`;
+ ticking=false})},{passive:true});
+/* clock IST */
+const clock=document.getElementById('clock');
+const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'})+' IST';
+tick();setInterval(tick,30000);
+/* copy email */
+const copyBtn=document.getElementById('copyEmail');
+copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText('varuntejreddy03@gmail.com');copyBtn.textContent='Email copied'}catch{copyBtn.textContent='varuntejreddy03@gmail.com'}setTimeout(()=>copyBtn.textContent='Email me',2200)};
+/* sheet */
+const sheet=document.getElementById('sheet');
+function openSheet(i){const p=P[i];
+ sNum.textContent=String(i+1).padStart(2,'0')+' / '+String(P.length).padStart(2,'0');
+ sTitle.textContent=p.t;sDesc.textContent=p.d;sRole.textContent=p.r;sStack.textContent=p.s;sYear.textContent=p.y;
+ sLink.href=p.u;sImgs.innerHTML=p.imgs.map(src=>`<img src="${src}" alt="${p.t}">`).join('');sImgs.scrollTop=0;
+ sheet.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus()}
+function closeSheet(){sheet.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('close').onclick=closeSheet;
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+</script></body></html>
